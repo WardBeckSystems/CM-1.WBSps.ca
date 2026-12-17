@@ -3,7 +3,7 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **CM-1 Chords** | THE KEY AND THE CHORD NOW | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/glide.ts](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca/blob/main/web/glide.ts) |
+| **CM-1 Chords** | THE KEY AND THE CHORD NOW | [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers) | new module | [web/glide.ts](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca/blob/main/web/glide.ts) |
 <!-- /made:top -->
 
 **CM-1 CHORDS**, a Code Module (software only) of the Ward-Beck XTM's SCANALYZERS bucket, 3 units wide: the key (Krumhansl-Schmuckler over the last ≈ 20 s), the chord now: the 12 pitch classes lit by their share; each chord where it holds. SLOW (a key, remembered): a chord guess each 2 s, the likeliest three with their probabilities (the screen: the first and its %).
@@ -12,7 +12,7 @@ It listens to what the XTM meters: the sound card, a browser tab or a flow from 
 It works only while it is on the screen.
 
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
-[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules.
+[Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules.
 
 ## Front
 
@@ -124,7 +124,7 @@ The tests and the procedure by hand: [TEST.md](TEST.md).
 |---|---|
 | `module.json` | the card of the module: its board, its steps and its README come from it |
 | `docs/example.ts` | the analysis and the drawing, without the bucket |
-| `web/CM-1.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/Scanalyzers.WBSps.ca) as `CM-1.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
+| `web/CM-1.ts` | the module's face and its drawing, mounted in [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) as `CM-1.WBSps.ca/`; it draws from that bucket's shared engine (`Scanalyzers.WBSps.ca/web/`), which the bucket's view runs once for all its modules |
 
 See [TEST.md](TEST.md) for the test.
 
