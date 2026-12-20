@@ -4,7 +4,7 @@
  *
  * Why: one module, one repo (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repo is mounted as `CM-1.WBSps.ca/`.
  */
-import type { Win } from '../../web/engine';
+import type { AnalysisWindow } from '../../web/engine';
 import { NOTE_NAMES, chordOdds } from '../../web/glide';
 import { Z, clamp, LABEL, type G } from '../../web/kit';
 
@@ -12,7 +12,7 @@ import { Z, clamp, LABEL, type G } from '../../web/kit';
 export const BLOCK = 20;
 
 /** Gives the sum of the pitch classes of the windows [a, b). Why: a SLOW guess uses 2 s of chroma. */
-export function sumChroma(h: Win[], a: number, b: number): Float32Array {
+export function sumChroma(h: AnalysisWindow[], a: number, b: number): Float32Array {
   const c = new Float32Array(12);
   for (let i = a; i < b; i++) for (let k = 0; k < 12; k++) c[k] += h[i]!.chroma[k]!;
   return c;
@@ -25,7 +25,7 @@ export function sumChroma(h: Win[], a: number, b: number): Float32Array {
  * Why: the user asked for a slower drawing with a probability (user, 2026-12-04). The rows use the history's own
  * clock, so they stay still.
  */
-export function drawGuesses(g: G, h: Win[], end: number): void {
+export function drawGuesses(g: G, h: AnalysisWindow[], end: number): void {
   const { ctx, w } = g;
   const rowH = Math.max(34, BLOCK * Z.row);
   const last = Math.floor((end - 1) / BLOCK);
@@ -54,7 +54,7 @@ export function drawGuesses(g: G, h: Win[], end: number): void {
 }
 
 /** Draws 12 pitch-class columns (C … B), lit by their share, and the chord names where they change. Why: the history of CM-1 when SLOW is off. */
-export function drawChords(g: G, rows: Win[]): void {
+export function drawChords(g: G, rows: AnalysisWindow[]): void {
   const { ctx, w, h } = g;
   const top = 12, cw = (w * 0.62) / 12, lx = cw * 12 + 6;
   ctx.font = LABEL; ctx.textAlign = 'center'; ctx.fillStyle = g.ink;
