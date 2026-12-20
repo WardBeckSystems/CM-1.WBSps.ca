@@ -38,7 +38,7 @@ export function drawGuesses(g: G, h: AnalysisWindow[], end: number): void {
     odds.forEach((o, i) => {
       const big = i === 0, lh = big ? Math.min(rowH * 0.5, 22) : (rowH - Math.min(rowH * 0.5, 22) - 4) / 2;
       const yy = big ? y + 2 : y + 2 + Math.min(rowH * 0.5, 22) + 2 + (i - 1) * lh;
-      const bw = (w - 120) * o.p;
+      const bw = (w - 120) * o.probability;
       ctx.fillStyle = g.mark; ctx.globalAlpha = big ? 0.85 : 0.4;
       ctx.fillRect(110, yy + 2, Math.max(1, bw), lh - 4);
       ctx.globalAlpha = big ? 1 : 0.65;
@@ -46,7 +46,7 @@ export function drawGuesses(g: G, h: AnalysisWindow[], end: number): void {
       ctx.font = `${big ? 800 : 600} ${Math.round(clamp(lh * 0.8, 8, 18))}px Helvetica Neue, Helvetica, Arial, sans-serif`;
       ctx.textAlign = 'left'; ctx.fillText(o.name, 6, yy + lh * 0.8);
       ctx.font = `600 ${Math.round(clamp(lh * 0.55, 8, 12))}px ui-monospace, monospace`;
-      ctx.textAlign = 'right'; ctx.fillText(`${Math.round(o.p * 100)}%`, 104, yy + lh * 0.75);
+      ctx.textAlign = 'right'; ctx.fillText(`${Math.round(o.probability * 100)}%`, 104, yy + lh * 0.75);
       ctx.globalAlpha = 1;
     });
   }
