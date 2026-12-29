@@ -2,7 +2,7 @@
 /**
  * CM-1 CHORDS: the history of the pitch classes and each chord change. SLOW: a chord guess each 2 seconds with its probability.
  *
- * Why: one module, one repository (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `CM-1.WBSps.ca/`.
+ * Why: one module, one repository (CM = Code Module, software only). Used by: SUB MODULE - Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `SUB MODULE - CM-1.WBSps.ca/`.
  */
 import type { AnalysisWindow } from '../../web/engine';
 import { NOTE_NAMES, chordOdds } from '../../web/glide';
