@@ -92,12 +92,7 @@ Hold the model number CM-1 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers](https://xtm.wbsps.ca/#scanalyzers).
 
-1. HOLD input key 1 to open the list.
-2. PICK a source with music.
-3. PUSH SLOW for a guess every two seconds.
-4. TURN the wheel to see older sound.
-5. PUSH twice on the window to see now.
-6. WATCH the screens: the key, then the chord.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Controls
