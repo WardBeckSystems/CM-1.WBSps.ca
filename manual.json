@@ -1,0 +1,81 @@
+{
+  "modules": [
+    {
+      "model": "CM-1",
+      "name": "Chords",
+      "purpose": "The CM-1 names the key of a song and the chord that sounds now. Use it to write down the chords of music, or to find the key before you mix two songs.",
+      "works": "The page takes the sound that the console meters and analyses it each 0.1 s. It adds the energy of each of the twelve notes over all octaves. The key comes from about the last 20 s, and the chord comes from now. The window lights each note by its share and writes a chord name where the chord changes. The analysis runs only while the bucket shows.",
+      "controls": [
+        {
+          "name": "Key screen",
+          "does": "Shows the key of about the last 20 s. When you go back in the window, it shows how many seconds you are back.",
+          "match": [
+            "[data-sz-screen=\"chords0\"]"
+          ]
+        },
+        {
+          "name": "Chord screen",
+          "does": "Shows the chord that sounds now. With SLOW lit, it shows the most likely chord and its chance in %.",
+          "match": [
+            "[data-sz-screen=\"chords1\"]"
+          ]
+        },
+        {
+          "name": "SLOW",
+          "does": "Lit: the module makes one chord guess each 2 s and the window shows the three most likely chords. The browser remembers this key.",
+          "match": [
+            "[data-sz-slow]"
+          ]
+        },
+        {
+          "name": "Chord window",
+          "does": "Shows twelve columns, C to B, lit by the share of each note, with the names of the chords. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now.",
+          "match": [
+            "[data-sz-hist=\"chords\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "write down the chords of a song",
+          "steps": [
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Play the song and wait about 20 s for the key.",
+            "Push SLOW when the chord names change too quickly.",
+            "Turn the wheel on the Chord window to go back.",
+            "Read the chord names from the bottom to the top."
+          ],
+          "result": "The names in the window are the chords in the order in which they came."
+        },
+        {
+          "title": "compare the keys of two songs",
+          "steps": [
+            "Play the first song for more than 20 s.",
+            "Read the Key screen.",
+            "Play the second song for more than 20 s.",
+            "Read the Key screen again."
+          ],
+          "result": "You know both keys, and you can choose a good change from one song to the other."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The window stays empty.",
+          "cause": "No input of the console is selected.",
+          "remedy": "Hold the key of INPUT 1, pick a source and play it."
+        },
+        {
+          "sign": "The screen does not react to a quiet sound.",
+          "cause": "The module takes a sound below about −50 dBFS as silence.",
+          "remedy": "Turn the source up at its fader or its own output."
+        },
+        {
+          "sign": "The key does not change after a new song starts.",
+          "cause": "The key comes from about the last 20 s, so the old song still counts.",
+          "remedy": "Wait 20 s."
+        }
+      ]
+    }
+  ]
+}

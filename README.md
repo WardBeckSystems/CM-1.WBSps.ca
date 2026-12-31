@@ -14,6 +14,59 @@ It works only while it is on the screen.
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
 [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-1 Chords
+
+#### What it is for
+
+The CM-1 names the key of a song and the chord that sounds now. Use it to write down the chords of music, or to find the key before you mix two songs.
+
+#### How it works
+
+The page takes the sound that the console meters and analyses it each 0.1 s. It adds the energy of each of the twelve notes over all octaves. The key comes from about the last 20 s, and the chord comes from now. The window lights each note by its share and writes a chord name where the chord changes. The analysis runs only while the bucket shows.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Key screen** | Shows the key of about the last 20 s. When you go back in the window, it shows how many seconds you are back. |
+| 2 | **Chord screen** | Shows the chord that sounds now. With SLOW lit, it shows the most likely chord and its chance in %. |
+| 3 | **SLOW** | Lit: the module makes one chord guess each 2 s and the window shows the three most likely chords. The browser remembers this key. |
+| 4 | **Chord window** | Shows twelve columns, C to B, lit by the share of each note, with the names of the chords. The newest sound is at the top. Turn the wheel, or move one finger, to go back up to five minutes. Hold Ctrl and turn the wheel to zoom. A double-click goes back to now. |
+
+#### How to write down the chords of a song
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick the source that you want to see.
+3. Play the song and wait about 20 s for the key.
+4. Push SLOW when the chord names change too quickly.
+5. Turn the wheel on the Chord window to go back.
+6. Read the chord names from the bottom to the top.
+
+**Result:** The names in the window are the chords in the order in which they came.
+
+#### How to compare the keys of two songs
+
+1. Play the first song for more than 20 s.
+2. Read the Key screen.
+3. Play the second song for more than 20 s.
+4. Read the Key screen again.
+
+**Result:** You know both keys, and you can choose a good change from one song to the other.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The window stays empty. | No input of the console is selected. | Hold the key of INPUT 1, pick a source and play it. |
+| The screen does not react to a quiet sound. | The module takes a sound below about −50 dBFS as silence. | Turn the source up at its fader or its own output. |
+| The key does not change after a new song starts. | The key comes from about the last 20 s, so the old song still counts. | Wait 20 s. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->
